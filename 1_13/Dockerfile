@@ -1,0 +1,25 @@
+FROM golang:1.16
+
+ENV REQUEST_ORIGIN="https://example.com"
+
+EXPOSE 8080
+
+#RUN apt-get update
+
+#RUN apt-get install curl -y
+
+#RUN curl -LO https://go.dev/dl/go1.16.linux-amd64.tar.gz
+
+#RUN tar -C /usr/local -xzf go1.16.linux-amd64.tar.gz
+
+#ENV PATH="/usr/local/go/bin:${PATH}"
+
+WORKDIR /usr/src/app
+
+COPY . .
+
+RUN go build
+
+CMD ["./server"]
+
+
